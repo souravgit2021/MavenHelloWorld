@@ -1,8 +1,3 @@
-# Maven
-# Build your Java project and run tests with Apache Maven.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/java
-
 trigger:
 - master
 
@@ -10,7 +5,7 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-- task: Maven@3
+- task: Maven@4
   inputs:
     mavenPomFile: 'pom.xml'
     mavenOptions: '-Xmx3072m'
@@ -19,18 +14,17 @@ steps:
     jdkArchitectureOption: 'x64'
     publishJUnitResults: true
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
-
+    goals: 'clean package'
 
 - task: CopyFiles@2
   inputs:
-    Contents: '**/.war'
-    TargetFolder: '/home/runner/work/1/s/webapp/target/webapp'
+    SourceFolder: '$(System.DefaultWorkingDirectory)'
+    Contents: '**/*.war'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    flattenFolders: true
 
-- task: PublishBuildArtifacts@1
+- task: PublishPipelineArtifact@1
   inputs:
-    PathtoPublish: '/home/runner/work/1/s/webapp/target/webapp'
-    ArtifactName: 'warfile'
-    publishLocation: 'Container'
-
-    
+    targetPath: '$(Build.ArtifactStagingDirectory)'
+    artifact: 'warfile'
+    publishLocation: 'pipeline'
