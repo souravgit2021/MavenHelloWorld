@@ -28,3 +28,7 @@ steps:
     targetPath: '$(Build.ArtifactStagingDirectory)'
     artifact: 'warfile'
     publishLocation: 'pipeline'
+
+
+
+# Check CI
