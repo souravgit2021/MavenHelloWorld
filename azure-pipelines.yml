@@ -25,11 +25,11 @@ steps:
 - task: CopyFiles@2
   inputs:
     Contents: '**/.war'
-    TargetFolder: '$(build.artifactstagingdirectory)'
+    TargetFolder: '/home/runner/work/1/s/webapp/target/webapp'
 
 - task: PublishBuildArtifacts@1
   inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    PathtoPublish: '/home/runner/work/1/s/webapp/target/webapp'
     ArtifactName: 'warfile'
     publishLocation: 'Container'
 
